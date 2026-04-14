@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jawaban UTS SPK SAW - Wilyam Yazid Hamdi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #eef2ff;
+            --secondary: #6366f1;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-dark);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        /* Responsive Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 2rem;
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.2);
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            header { flex-direction: row; justify-content: space-between; align-items: center; }
+        }
+
+        .profile h1 { font-size: 1.5rem; margin-bottom: 0.25rem; letter-spacing: -0.025em; }
+        .profile p { opacity: 0.9; font-size: 0.9rem; }
+
+        .ta-badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.25rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+        }
+
+        /* Grid Layout */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.75rem;
+        }
+
+        /* Tables & Responsiveness */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th {
+            background: #f8fafc;
+            padding: 1rem;
+            text-align: left;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+            border-bottom: 1px solid var(--border);
+        }
+
+        td { padding: 1rem; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+
+        input[type="number"] {
+            width: 80px;
+            padding: 0.5rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        input[type="number"]:focus { outline: none; border-color: var(--primary); background: var(--primary-light); }
+
+        /* Badges */
+        .tag { padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+        .tag-cost { background: #fee2e2; color: var(--danger); }
+        .tag-benefit { background: #d1fae5; color: var(--accent); }
+
+        /* Code Block for Pseudocode */
+        pre {
+            background-color: #1e293b;
+            color: #f8fafc;
+            padding: 1.25rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Step by Step Calculation Block */
+        .step-container {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+        
+        .step-container h4 {
+            color: var(--secondary);
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .step-list {
+            list-style: none;
+            padding-left: 0;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+        
+        .step-list ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .formula {
+            font-family: 'Fira Code', monospace;
+            background: #e2e8f0;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+
+        .alert-success {
+            background: #ecfdf5;
+            border: 1px solid #10b981;
+            padding: 1rem;
+            border-radius: 12px;
+            color: #065f46;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* Ranking Card Visuals */
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 15px;
+            margin-bottom: 0.75rem;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+        }
+
+        .ranking-item.winner {
+            background: linear-gradient(to right, #f0fdf4, #ffffff);
+            border-color: var(--accent);
+            border-width: 2px;
+            transform: scale(1.02);
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.1);
+        }
+
+        .rank-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin-right: 1rem;
+        }
+
+        .winner .rank-number { background: var(--accent); }
+        .rank-info { flex-grow: 1; }
+        .rank-name { font-weight: 700; display: block; font-size: 1.05rem; }
+        .rank-score { font-size: 0.85rem; color: var(--text-light); }
+        .progress-box { text-align: right; font-weight: 800; color: var(--primary); font-size: 1.2rem; }
+        .winner .progress-box { color: var(--accent); }
+
+        footer { text-align: center; margin-top: 3rem; color: var(--text-light); font-size: 0.85rem; padding-bottom: 2rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="profile">
+            <h1>Jawaban UTS SPK - Metode SAW</h1>
+            <p>Wilyam Yazid Hamdi | NPM: 5230411303 | Informatika UTY</p>
+        </div>
+        <div class="ta-badge">Tahun Akademik 2026/2027</div>
+    </header>
+
+    <div class="grid-layout">
+        
+        <div class="card">
+            <div class="card-title">📝 Soal 1: Rancangan Algoritma Pseudocode SAW</div>
+            <pre><code>// a. Inisialisasi
+Deklarasi X sebagai Matriks Keputusan (n x m)
+Deklarasi W sebagai Array Bobot [W1, W2, W3]
+Deklarasi Tipe sebagai Array ['cost', 'benefit', 'benefit']
+Deklarasi R sebagai Matriks Normalisasi (n x m)
+Deklarasi V sebagai Array Nilai Preferensi Akhir
+
+// b. Proses Normalisasi
+UNTUK tiap kolom j dari 1 sampai m LAKUKAN:
+    JIKA Tipe[j] == 'cost' MAKA
+        min_j = Nilai minimum pada kolom j dari Matriks X
+    LALU JIKA Tipe[j] == 'benefit' MAKA
+        max_j = Nilai maksimum pada kolom j dari Matriks X
+    AKHIR JIKA
+AKHIR UNTUK
+
+UNTUK tiap baris i dari 1 sampai n LAKUKAN:
+    UNTUK tiap kolom j dari 1 sampai m LAKUKAN:
+        JIKA Tipe[j] == 'cost' MAKA
+            R[i][j] = min_j / X[i][j]
+        LALU JIKA Tipe[j] == 'benefit' MAKA
+            R[i][j] = X[i][j] / max_j
+        AKHIR JIKA
+    AKHIR UNTUK
+AKHIR UNTUK
+
+// c. Proses Preferensi
+UNTUK tiap baris i dari 1 sampai n LAKUKAN:
+    V[i] = 0
+    UNTUK tiap kolom j dari 1 sampai m LAKUKAN:
+        V[i] = V[i] + (R[i][j] * W[j])
+    AKHIR UNTUK
+AKHIR UNTUK
+
+// d. Luaran
+Urutkan alternatif berdasarkan nilai V dari tertinggi ke terendah
+Tampilkan hasil perankingan (Vendor Terbaik)</code></pre>
+        </div>
+
+        <div class="card">
+            <div class="card-title">⚙️ Data Keputusan (Sesuai Soal)</div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Alternatif / Vendor</th>
+                            <th>C1 <span class="tag tag-cost">Cost</span></th>
+                            <th>C2 <span class="tag tag-benefit">Benefit</span></th>
+                            <th>C3 <span class="tag tag-benefit">Benefit</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: var(--primary-light)">
+                            <td><strong>Bobot Kriteria (W)</strong></td>
+                            <td><input type="number" id="w1" value="0.4" step="0.1" oninput="runSAW()"></td>
+                            <td><input type="number" id="w2" value="0.3" step="0.1" oninput="runSAW()"></td>
+                            <td><input type="number" id="w3" value="0.3" step="0.1" oninput="runSAW()"></td>
+                        </tr>
+                        <tr>
+                            <td>V1 (MediTech)</td>
+                            <td><input type="number" id="v1c1" value="150" oninput="runSAW()"></td>
+                            <td><input type="number" id="v1c2" value="8" oninput="runSAW()"></td>
+                            <td><input type="number" id="v1c3" value="9" oninput="runSAW()"></td>
+                        </tr>
+                        <tr>
+                            <td>V2 (HealthSync)</td>
+                            <td><input type="number" id="v2c1" value="100" oninput="runSAW()"></td>
+                            <td><input type="number" id="v2c2" value="7" oninput="runSAW()"></td>
+                            <td><input type="number" id="v2c3" value="7" oninput="runSAW()"></td>
+                        </tr>
+                        <tr>
+                            <td>V3 (SmartClinic)</td>
+                            <td><input type="number" id="v3c1" value="200" oninput="runSAW()"></td>
+                            <td><input type="number" id="v3c2" value="9" oninput="runSAW()"></td>
+                            <td><input type="number" id="v3c3" value="9" oninput="runSAW()"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-light);">*Ubah angka di atas untuk melihat detail perhitungan berubah secara dinamis.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">📊 Soal 2: Verifikasi & Detail Perhitungan Lengkap</div>
+            
+            <div id="step-normalization" class="step-container">
+                </div>
+
+            <div class="table-container">
+                <table id="norm-table">
+                    <thead>
+                        <tr>
+                            <th>Matriks R (Normalisasi)</th>
+                            <th>C1</th>
+                            <th>C2</th>
+                            <th>C3</th>
+                        </tr>
+                    </thead>
+                    <tbody id="norm-output"></tbody>
+                </table>
+            </div>
+
+            <div id="step-preference" class="step-container">
+                </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">🏆 Hasil Akhir & Perankingan</div>
+            <div id="ranking-output"></div>
+            <div id="conclusion-output"></div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026/2027 • Dibuat untuk Jawaban UTS SPK • 5230411303 - Wilyam Yazid Hamdi
+    </footer>
+</div>
+
+<script>
+    const vendorNames = ['V1 (MediTech)', 'V2 (HealthSync)', 'V3 (SmartClinic)'];
+    const types = ['cost', 'benefit', 'benefit'];
+
+    function runSAW() {
+        // Ambil Bobot
+        const w = [
+            parseFloat(document.getElementById('w1').value) || 0,
+            parseFloat(document.getElementById('w2').value) || 0,
+            parseFloat(document.getElementById('w3').value) || 0
+        ];
+
+        // Ambil Matriks X
+        const x = [
+            [parseFloat(document.getElementById('v1c1').value)||0, parseFloat(document.getElementById('v1c2').value)||0, parseFloat(document.getElementById('v1c3').value)||0],
+            [parseFloat(document.getElementById('v2c1').value)||0, parseFloat(document.getElementById('v2c2').value)||0, parseFloat(document.getElementById('v2c3').value)||0],
+            [parseFloat(document.getElementById('v3c1').value)||0, parseFloat(document.getElementById('v3c2').value)||0, parseFloat(document.getElementById('v3c3').value)||0]
+        ];
+
+        // 1. Cari Min/Max tiap kolom
+        let mins = [Infinity, Infinity, Infinity];
+        let maxs = [-Infinity, -Infinity, -Infinity];
+
+        for(let j=0; j<3; j++){
+            for(let i=0; i<3; i++){
+                if(x[i][j] < mins[j]) mins[j] = x[i][j];
+                if(x[i][j] > maxs[j]) maxs[j] = x[i][j];
+            }
+        }
+
+        // Output Detail Langkah Normalisasi (Soal 2a)
+        let stepNorm = `<h4>a. Hitung Matriks Normalisasi (R)</h4><div class="step-list"><ul>`;
+        for(let j=0; j<3; j++){
+            if(types[j] === 'cost') {
+                stepNorm += `<li><b>Kriteria C${j+1} (Cost):</b> Mencari nilai Minimum = ${mins[j]}<ul>`;
+                for(let i=0; i<3; i++){
+                    let val = mins[j] / x[i][j];
+                    stepNorm += `<li>R<sub>${i+1}${j+1}</sub> = <span class="formula">Min / X<sub>${i+1}${j+1}</sub></span> = ${mins[j]} / ${x[i][j]} = <b>${val.toFixed(3)}</b></li>`;
+                }
+                stepNorm += `</ul></li>`;
+            } else {
+                stepNorm += `<li><b>Kriteria C${j+1} (Benefit):</b> Mencari nilai Maksimum = ${maxs[j]}<ul>`;
+                for(let i=0; i<3; i++){
+                    let val = x[i][j] / maxs[j];
+                    stepNorm += `<li>R<sub>${i+1}${j+1}</sub> = <span class="formula">X<sub>${i+1}${j+1}</sub> / Max</span> = ${x[i][j]} / ${maxs[j]} = <b>${val.toFixed(3)}</b></li>`;
+                }
+                stepNorm += `</ul></li>`;
+            }
+        }
+        stepNorm += `</ul></div>`;
+        document.getElementById('step-normalization').innerHTML = stepNorm;
+
+        // Normalisasi & Preferensi Matematis
+        let normHtml = '';
+        let scores = [];
+        let rMatrix = [];
+
+        for(let i=0; i<3; i++){
+            let rRow = [];
+            normHtml += `<tr><td><strong>${vendorNames[i]}</strong></td>`;
+            for(let j=0; j<3; j++){
+                let rVal = 0;
+                if(types[j] === 'cost') {
+                    rVal = x[i][j] !== 0 ? (mins[j] / x[i][j]) : 0;
+                } else {
+                    rVal = maxs[j] !== 0 ? (x[i][j] / maxs[j]) : 0;
+                }
+                rRow.push(rVal);
+                normHtml += `<td>${rVal.toFixed(3)}</td>`;
+            }
+            normHtml += `</tr>`;
+            rMatrix.push(rRow);
+        }
+        document.getElementById('norm-output').innerHTML = normHtml;
+
+        // Output Detail Langkah Preferensi (Soal 2b)
+        let stepPref = `<h4>b. Hitung Nilai Akhir Preferensi (V)</h4><div class="step-list"><ul>`;
+        for(let i=0; i<3; i++) {
+            let vScore = 0;
+            let formulaStr = `V<sub>${i+1}</sub> = `;
+            let calcStr = `= `;
+            
+            for(let j=0; j<3; j++){
+                let val = rMatrix[i][j] * w[j];
+                vScore += val;
+                
+                formulaStr += `(${rMatrix[i][j].toFixed(3)} × ${w[j]})`;
+                calcStr += `${val.toFixed(4)}`;
+                
+                if(j < 2) {
+                    formulaStr += ` + `;
+                    calcStr += ` + `;
+                }
+            }
+            stepPref += `<li><b>${vendorNames[i]}:</b><br><span class="formula">${formulaStr}</span><br>${calcStr} = <b>${vScore.toFixed(4)}</b></li><br>`;
+            scores.push({ name: vendorNames[i], val: vScore });
+        }
+        stepPref += `</ul></div>`;
+        document.getElementById('step-preference').innerHTML = stepPref;
+
+        // Sorting & Output Ranking
+        const sorted = [...scores].sort((a,b) => b.val - a.val);
+        
+        let rankHtml = '';
+        sorted.forEach((item, index) => {
+            const isFirst = index === 0;
+            rankHtml += `
+                <div class="ranking-item ${isFirst ? 'winner' : ''}">
+                    <div class="rank-number">${index + 1}</div>
+                    <div class="rank-info">
+                        <span class="rank-name">${item.name} ${isFirst ? '⭐' : ''}</span>
+                        <span class="rank-score">Total Preferensi (V)</span>
+                    </div>
+                    <div class="progress-box">${item.val.toFixed(4)}</div>
+                </div>
+            `;
+        });
+        document.getElementById('ranking-output').innerHTML = rankHtml;
+
+        // Kesimpulan (Soal 2c)
+        let concHtml = `
+            <div class="alert-success">
+                <strong>c. Kesimpulan Jawab:</strong><br>
+                Berdasarkan perhitungan metode SAW di atas, <strong>${sorted[0].name}</strong> mendapatkan nilai tertinggi yaitu <strong>${sorted[0].val.toFixed(4)}</strong>. Oleh karena itu, vendor yang direkomendasikan untuk dipilih adalah <strong>${sorted[0].name}</strong>.
+            </div>
+        `;
+        document.getElementById('conclusion-output').innerHTML = concHtml;
+    }
+
+    window.onload = runSAW;
+</script>
+
+</body>
+</html>
